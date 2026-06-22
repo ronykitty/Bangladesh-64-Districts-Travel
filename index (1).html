@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#1a3a2a">
+<meta name="description" content="বাংলাদেশের সম্পূর্ণ ভ্রমণ এনসাইক্লোপিডিয়া — মাস, বিভাগ ও ক্যাটাগরি ফিল্টার সহ">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BD ভ্রমণ">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>বাংলাদেশ ভ্রমণ এনসাইক্লোপিডিয়া</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --green-deep: #0f2318;
+    --green-forest: #1a3a2a;
+    --green-mid: #2d6a4f;
+    --green-accent: #40916c;
+    --green-light: #74c69d;
+    --green-pale: #b7e4c7;
+    --gold: #e9b44c;
+    --gold-light: #f4d58d;
+    --river-blue: #4895ef;
+    --sky: #caf0f8;
+    --cream: #fdf8f0;
+    --text-dark: #1a1a1a;
+    --text-mid: #3d3d3d;
+    --text-soft: #666666;
+    --white: #ffffff;
+    --card-bg: #ffffff;
+    --border: rgba(45,106,79,0.15);
+    --shadow: 0 2px 12px rgba(15,35,24,0.1);
+    --shadow-hover: 0 8px 24px rgba(15,35,24,0.18);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Hind Siliguri', 'SolaimanLipi', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ─────────────────────────────── */
+  header {
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-forest) 60%, var(--green-mid) 100%);
+    color: var(--white);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px 10px;
+  }
+
+  .header-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .header-text h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    color: var(--white);
+  }
+
+  .header-text p {
+    font-size: 11px;
+    color: var(--green-pale);
+    margin-top: 1px;
+    font-weight: 300;
+  }
+
+  .header-stats {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .stat-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--green-pale);
+  }
+
+  /* ── SEARCH ──────────────────────────────── */
+  .search-wrap {
+    padding: 0 12px 12px;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 24px;
+    padding: 8px 14px;
+  }
+
+  .search-box input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-size: 14px;
+    font-family: inherit;
+    width: 100%;
+  }
+
+  .search-box input::placeholder { color: rgba(255,255,255,0.5); }
+  .search-box span { color: rgba(255,255,255,0.6); font-size: 16px; }
+
+  /* ── FILTER TABS ─────────────────────────── */
+  .filter-section {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 110px;
+    z-index: 90;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 8px;
+  }
+
+  .filter-row::-webkit-scrollbar { display: none; }
+
+  .filter-label {
+    font-size: 10px;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 6px 12px 2px;
+    font-weight: 600;
+  }
+
+  .tab {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-family: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--text-soft);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .tab:hover { color: var(--green-mid); }
+  .tab.active {
+    color: var(--green-mid);
+    border-bottom-color: var(--green-accent);
+    font-weight: 700;
+  }
+
+  /* ── MONTH PILLS ─────────────────────────── */
+  .month-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 12px 10px;
+    scrollbar-width: none;
+  }
+
+  .month-pills::-webkit-scrollbar { display: none; }
+
+  .pill {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: inherit;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .pill:hover { border-color: var(--green-accent); color: var(--green-mid); }
+  .pill.active {
+    background: var(--green-mid);
+    border-color: var(--green-mid);
+    color: var(--white);
+  }
+
+  /* ── ACTIVE FILTERS BAR ──────────────────── */
+  .active-filters {
+    display: flex;
+    gap: 6px;
+    padding: 0 12px 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .active-filters:empty { display: none; }
+
+  .filter-chip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--green-pale);
+    color: var(--green-forest);
+    padding: 3px 10px 3px 10px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .clear-all {
+    font-size: 11px;
+    color: var(--text-soft);
+    cursor: pointer;
+    text-decoration: underline;
+    margin-left: auto;
+  }
+
+  /* ── RESULTS COUNT ───────────────────────── */
+  .results-bar {
+    padding: 8px 16px 4px;
+    font-size: 12px;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .results-bar strong { color: var(--green-mid); font-size: 14px; }
+
+  /* ── MAIN CONTENT ────────────────────────── */
+  main { padding: 4px 10px 80px; }
+
+  /* ── MONTH CALENDAR VIEW ─────────────────── */
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .cal-month {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 10px;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .cal-month:hover, .cal-month.highlight {
+    border-color: var(--green-accent);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+
+  .cal-month-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-forest);
+    margin-bottom: 4px;
+  }
+
+  .cal-month-en {
+    font-size: 10px;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+  }
+
+  .cal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .cal-tag {
+    font-size: 10px;
+    background: var(--green-pale);
+    color: var(--green-forest);
+    padding: 1px 6px;
+    border-radius: 8px;
+  }
+
+  /* ── DIVISION SECTION ────────────────────── */
+  .division-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 6px 8px;
+    position: sticky;
+    top: 0;
+  }
+
+  .division-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--green-forest);
+  }
+
+  .division-count {
+    background: var(--green-mid);
+    color: var(--white);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: auto;
+    font-weight: 600;
+  }
+
+  /* ── PLACE CARD ──────────────────────────── */
+  .places-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  @media (min-width: 480px) {
+    .places-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .place-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 12px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .place-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--cat-color, var(--green-accent));
+  }
+
+  .place-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+    border-color: var(--green-accent);
+  }
+
+  .place-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-forest);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .place-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+  }
+
+  .place-type-icon {
+    font-size: 12px;
+  }
+
+  .place-season {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--green-mid);
+    font-weight: 600;
+  }
+
+  .place-season-icon { font-size: 12px; }
+
+  .place-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 6px;
+  }
+
+  .badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .badge-month {
+    background: #e8f5e9;
+    color: #2d6a4f;
+  }
+
+  .badge-photo {
+    background: #fff3e0;
+    color: #e65100;
+  }
+
+  .badge-top {
+    background: #fff8e1;
+    color: #f57f17;
+  }
+
+  /* ── DETAIL MODAL ────────────────────────── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    backdrop-filter: blur(3px);
+    align-items: flex-end;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--cream);
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 0 0 40px;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .modal-handle {
+    width: 40px;
+    height: 4px;
+    background: #ccc;
+    border-radius: 2px;
+    margin: 12px auto 0;
+  }
+
+  .modal-header {
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-cat {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 700;
+    color: var(--green-mid);
+    margin-bottom: 4px;
+  }
+
+  .modal-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green-forest);
+  }
+
+  .modal-subtitle {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-top: 2px;
+  }
+
+  .modal-body {
+    padding: 16px 20px;
+  }
+
+  .modal-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-row:last-child { border-bottom: none; }
+
+  .modal-row-icon {
+    font-size: 18px;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .modal-row-content {}
+
+  .modal-row-label {
+    font-size: 11px;
+    color: var(--text-soft);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  .modal-row-value {
+    font-size: 14px;
+    color: var(--text-dark);
+    font-weight: 500;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.08);
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── CATEGORY COLORS ─────────────────────── */
+  .cat-heritage { --cat-color: #8b5e3c; }
+  .cat-rajbari { --cat-color: #9b2335; }
+  .cat-river { --cat-color: #1565c0; }
+  .cat-forest { --cat-color: #2d6a4f; }
+  .cat-sea { --cat-color: #0277bd; }
+  .cat-haor { --cat-color: #00838f; }
+  .cat-waterfall { --cat-color: #4527a0; }
+  .cat-mosque { --cat-color: #6a1b9a; }
+  .cat-hill { --cat-color: #4e342e; }
+  .cat-island { --cat-color: #00695c; }
+  .cat-border { --cat-color: #ad1457; }
+  .cat-bazaar { --cat-color: #e65100; }
+  .cat-library { --cat-color: #37474f; }
+  .cat-culture { --cat-color: #6a1b9a; }
+  .cat-tea { --cat-color: #33691e; }
+  .cat-arch { --cat-color: #bf360c; }
+  .cat-lake { --cat-color: #0277bd; }
+  .cat-char { --cat-color: #ef6c00; }
+
+  /* ── EMPTY STATE ─────────────────────────── */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-soft);
+  }
+
+  .empty-state div { font-size: 48px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+
+  /* ── BOTTOM NAV ──────────────────────────── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    display: flex;
+    z-index: 200;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+  }
+
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 10px 4px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+    transition: all 0.2s;
+    color: var(--text-soft);
+  }
+
+  .nav-btn .nav-icon { font-size: 22px; line-height: 1; }
+  .nav-btn .nav-label { font-size: 10px; font-weight: 600; }
+  .nav-btn.active { color: var(--green-mid); }
+  .nav-btn.active .nav-icon { transform: scale(1.1); }
+
+  /* ── VIEW MODES ──────────────────────────── */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── CALENDAR VIEW SPECIFIC ──────────────── */
+  .month-detail {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1.5px solid var(--border);
+  }
+
+  .month-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .month-icon { font-size: 24px; }
+
+  .month-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green-forest);
+  }
+
+  .month-en { font-size: 12px; color: var(--text-soft); }
+
+  .month-places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .month-place-tag {
+    background: var(--green-pale);
+    color: var(--green-forest);
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(45,106,79,0.2);
+    transition: all 0.2s;
+  }
+
+  .month-place-tag:hover {
+    background: var(--green-mid);
+    color: var(--white);
+  }
+
+  /* ── DIVISION VIEW ───────────────────────── */
+  .division-section {
+    background: var(--white);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+
+  .division-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .division-emoji { font-size: 22px; }
+
+  .division-info { flex: 1; }
+
+  .division-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green-forest);
+  }
+
+  .division-info p {
+    font-size: 11px;
+    color: var(--text-soft);
+  }
+
+  .division-chevron {
+    font-size: 12px;
+    color: var(--text-soft);
+    transition: transform 0.2s;
+  }
+
+  .division-section.open .division-chevron { transform: rotate(180deg); }
+
+  .division-places {
+    display: none;
+    padding: 0 12px 12px;
+  }
+
+  .division-section.open .division-places { display: block; }
+
+  /* ── ABOUT VIEW ──────────────────────────── */
+  .about-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .about-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--green-forest);
+    margin-bottom: 8px;
+  }
+
+  .about-card p {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .about-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .about-stat {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+
+  .about-stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--green-mid);
+  }
+
+  .about-stat-label {
+    font-size: 11px;
+    color: var(--text-soft);
+    margin-top: 2px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--green-pale); border-radius: 4px; }
+
+  /* highlight for best month match */
+  .place-card.best-match {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(233,180,76,0.3);
+  }
+
+  .top-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--gold);
+    color: var(--green-deep);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="header-icon">🗺️</div>
+    <div class="header-text">
+      <h1>বাংলাদেশ ভ্রমণ</h1>
+      <p>সম্পূর্ণ এনসাইক্লোপিডিয়া • ৮ বিভাগ</p>
+    </div>
+    <div class="header-stats">
+      <div class="stat-num" id="totalCount">0</div>
+      <div class="stat-label">ভ্রমণ স্পট</div>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="জায়গা খুঁজুন... (যেমন: সুন্দরবন, কক্সবাজার)">
+    </div>
+  </div>
+</header>
+
+<!-- FILTERS -->
+<div class="filter-section" id="filterSection">
+  <!-- Division tabs -->
+  <div class="filter-label">বিভাগ</div>
+  <div class="filter-row" id="divisionTabs">
+    <button class="tab active" data-div="all">সব</button>
+    <button class="tab" data-div="dhaka">ঢাকা</button>
+    <button class="tab" data-div="mymenshingh">ময়মনসিংহ</button>
+    <button class="tab" data-div="sylhet">সিলেট</button>
+    <button class="tab" data-div="chittagong">চট্টগ্রাম</button>
+    <button class="tab" data-div="khulna">খুলনা</button>
+    <button class="tab" data-div="rajshahi">রাজশাহী</button>
+    <button class="tab" data-div="rangpur">রংপুর</button>
+    <button class="tab" data-div="barisal">বরিশাল</button>
+  </div>
+
+  <!-- Category tabs -->
+  <div class="filter-label" style="padding-top:4px">ক্যাটাগরি</div>
+  <div class="filter-row" id="catTabs">
+    <button class="tab active" data-cat="all">সব ধরন</button>
+    <button class="tab" data-cat="heritage">🏛️ হেরিটেজ</button>
+    <button class="tab" data-cat="rajbari">🏰 রাজবাড়ি</button>
+    <button class="tab" data-cat="mosque">🕌 মসজিদ/মন্দির</button>
+    <button class="tab" data-cat="river">🌊 নদী</button>
+    <button class="tab" data-cat="sea">🏖️ সমুদ্র</button>
+    <button class="tab" data-cat="haor">🦆 হাওর</button>
+    <button class="tab" data-cat="forest">🌳 বন</button>
+    <button class="tab" data-cat="hill">⛰️ পাহাড়</button>
+    <button class="tab" data-cat="waterfall">💧 ঝরনা</button>
+    <button class="tab" data-cat="island">🏝️ দ্বীপ</button>
+    <button class="tab" data-cat="tea">🍃 চা-বাগান</button>
+    <button class="tab" data-cat="lake">💙 লেক</button>
+    <button class="tab" data-cat="char">🏔️ চরাঞ্চল</button>
+    <button class="tab" data-cat="border">🚩 সীমান্ত</button>
+    <button class="tab" data-cat="culture">🎭 সংস্কৃতি</button>
+    <button class="tab" data-cat="arch">🔍 প্রত্নতত্ত্ব</button>
+  </div>
+
+  <!-- Month pills -->
+  <div class="filter-label" style="padding-top:4px">মাস</div>
+  <div class="month-pills" id="monthPills">
+    <button class="pill active" data-month="all">সব মাস</button>
+    <button class="pill" data-month="1">জানুয়ারি</button>
+    <button class="pill" data-month="2">ফেব্রুয়ারি</button>
+    <button class="pill" data-month="3">মার্চ</button>
+    <button class="pill" data-month="4">এপ্রিল</button>
+    <button class="pill" data-month="5">মে</button>
+    <button class="pill" data-month="6">জুন</button>
+    <button class="pill" data-month="7">জুলাই</button>
+    <button class="pill" data-month="8">আগস্ট</button>
+    <button class="pill" data-month="9">সেপ্টেম্বর</button>
+    <button class="pill" data-month="10">অক্টোবর</button>
+    <button class="pill" data-month="11">নভেম্বর</button>
+    <button class="pill" data-month="12">ডিসেম্বর</button>
+  </div>
+
+  <!-- Active filters -->
+  <div class="active-filters" id="activeFilters"></div>
+</div>
+
+<!-- MAIN -->
+<main id="mainContent">
+
+  <!-- EXPLORE VIEW (default) -->
+  <div class="view active" id="view-explore">
+    <div class="results-bar" id="resultsBar">
+      লোড হচ্ছে...
+    </div>
+    <div id="placesContainer"></div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div>🔍</div>
+      <p>এই ফিল্টারে কোনো স্থান পাওয়া যায়নি।<br>অন্য ফিল্টার চেষ্টা করুন।</p>
+    </div>
+  </div>
+
+  <!-- CALENDAR VIEW -->
+  <div class="view" id="view-calendar">
+    <div id="calendarContainer"></div>
+  </div>
+
+  <!-- MAP/DIVISION VIEW -->
+  <div class="view" id="view-division">
+    <div id="divisionContainer"></div>
+  </div>
+
+  <!-- ABOUT VIEW -->
+  <div class="view" id="view-about">
+    <div class="about-stat-grid" id="aboutStats"></div>
+    <div class="about-card">
+      <h3>🗺️ এই অ্যাপ সম্পর্কে</h3>
+      <p>বাংলাদেশের ৮টি বিভাগের সমস্ত গুরুত্বপূর্ণ ভ্রমণ স্থান একটি অ্যাপে। মাস, ক্যাটাগরি ও বিভাগ অনুযায়ী ফিল্টার করে আপনার পরবর্তী ট্রিপ পরিকল্পনা করুন।</p>
+    </div>
+    <div class="about-card">
+      <h3>📅 সেরা মৌসুম গাইড</h3>
+      <p><strong>নভেম্বর–ফেব্রুয়ারি:</strong> হেরিটেজ, রাজবাড়ি, সুন্দরবন, কক্সবাজার<br>
+      <strong>জুন–সেপ্টেম্বর:</strong> হাওর, ঝরনা, পাহাড়, বর্ষার প্রকৃতি<br>
+      <strong>মার্চ–মে:</strong> চরাঞ্চল, সীমান্ত, গ্রামীণ অঞ্চল<br>
+      <strong>অক্টোবর–নভেম্বর:</strong> পাহাড়, বন, শীত শুরু</p>
+    </div>
+    <div class="about-card">
+      <h3>ℹ️ কীভাবে ব্যবহার করবেন</h3>
+      <p>
+      🔍 <strong>খুঁজুন:</strong> যেকোনো জায়গার নাম টাইপ করুন<br>
+      📅 <strong>মাস চুজ করুন:</strong> কোন মাসে যাবেন সেটি বেছে নিন<br>
+      🏷️ <strong>ক্যাটাগরি:</strong> হেরিটেজ, নদী, পাহাড় ইত্যাদি<br>
+      🗺️ <strong>বিভাগ:</strong> নির্দিষ্ট বিভাগের স্পট দেখুন<br>
+      ✨ <strong>ডিটেইল:</strong> যেকোনো কার্ডে ক্লিক করুন
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-view="explore">
+    <span class="nav-icon">🔍</span>
+    <span class="nav-label">অন্বেষণ</span>
+  </button>
+  <button class="nav-btn" data-view="calendar">
+    <span class="nav-icon">📅</span>
+    <span class="nav-label">ক্যালেন্ডার</span>
+  </button>
+  <button class="nav-btn" data-view="division">
+    <span class="nav-icon">🗺️</span>
+    <span class="nav-label">বিভাগ</span>
+  </button>
+  <button class="nav-btn" data-view="about">
+    <span class="nav-icon">ℹ️</span>
+    <span class="nav-label">সম্পর্কে</span>
+  </button>
+</nav>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-header">
+      <div class="modal-cat" id="modalCat"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-subtitle" id="modalSubtitle"></div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+const MONTHS = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTH_ICONS = ['❄️','🌸','🌿','🌺','☀️','🌧️','🌊','⛈️','🍂','🍁','🌾','🎄'];
+
+const CAT_INFO = {
+  heritage: { label: 'হেরিটেজ', icon: '🏛️' },
+  rajbari: { label: 'রাজবাড়ি/জমিদার বাড়ি', icon: '🏰' },
+  mosque: { label: 'মসজিদ/মন্দির/ধর্মীয়', icon: '🕌' },
+  river: { label: 'নদী', icon: '🌊' },
+  sea: { label: 'সমুদ্র সৈকত', icon: '🏖️' },
+  haor: { label: 'হাওর/জলাভূমি', icon: '🦆' },
+  forest: { label: 'বন/অরণ্য', icon: '🌳' },
+  hill: { label: 'পাহাড়/টিলা', icon: '⛰️' },
+  waterfall: { label: 'ঝরনা/জলপ্রপাত', icon: '💧' },
+  island: { label: 'দ্বীপ/চর দ্বীপ', icon: '🏝️' },
+  tea: { label: 'চা-বাগান', icon: '🍃' },
+  lake: { label: 'লেক/দিঘি', icon: '💙' },
+  char: { label: 'চরাঞ্চল', icon: '🏔️' },
+  border: { label: 'সীমান্ত জনপদ', icon: '🚩' },
+  culture: { label: 'লোকসংস্কৃতি/আদিবাসী', icon: '🎭' },
+  arch: { label: 'প্রত্নতত্ত্ব/ধ্বংসাবশেষ', icon: '🔍' },
+  bazaar: { label: 'পুরোনো হাট-বাজার', icon: '🏪' },
+};
+
+// Parse month range like "11-2" => [11,12,1,2]
+function parseMonths(str) {
+  if (!str) return [];
+  const parts = str.split(',').map(s => s.trim());
+  const months = [];
+  parts.forEach(p => {
+    if (p.includes('-')) {
+      const [s, e] = p.split('-').map(Number);
+      if (s <= e) {
+        for (let i = s; i <= e; i++) months.push(i);
+      } else {
+        for (let i = s; i <= 12; i++) months.push(i);
+        for (let i = 1; i <= e; i++) months.push(i);
+      }
+    } else {
+      months.push(Number(p));
+    }
+  });
+  return [...new Set(months)];
+}
+
+// ── PLACES DATA ────────────────────────────────
+const PLACES = [
+  // ══ DHAKA DIVISION ══
+  // Dhaka District
+  { id:1, name:'আহসান মঞ্জিল', nameEn:'Ahsan Manzil', div:'dhaka', district:'ঢাকা', cat:'heritage', months:'11-2', bestMonths:'11-2', photo:'বিকেল', note:'গোলাপি প্রাসাদ, বুড়িগঙ্গা তীর', top:true },
+  { id:2, name:'লালবাগ কেল্লা', nameEn:'Lalbagh Fort', div:'dhaka', district:'ঢাকা', cat:'heritage', months:'12-2', bestMonths:'12-2', photo:'সকাল', note:'অসমাপ্ত মুঘল স্থাপত্য', top:true },
+  { id:3, name:'সদরঘাট', nameEn:'Sadarghat', div:'dhaka', district:'ঢাকা', cat:'river', months:'11-2', bestMonths:'11-2', photo:'ভোর ও সন্ধ্যা', note:'বাংলাদেশের নদীজীবনের সবচেয়ে বড় দৃশ্য', top:true },
+  { id:4, name:'শাঁখারীবাজার', nameEn:'Shankhari Bazar', div:'dhaka', district:'ঢাকা', cat:'bazaar', months:'10-2', bestMonths:'10-2', note:'শতবর্ষী বাড়ি, হিন্দু ঐতিহ্য' },
+  { id:5, name:'আর্মেনিয়ান চার্চ', nameEn:'Armenian Church', div:'dhaka', district:'ঢাকা', cat:'heritage', months:'11-2', bestMonths:'11-2', note:'ঔপনিবেশিক ইতিহাস' },
+  { id:6, name:'তারা মসজিদ', nameEn:'Tara Mosque', div:'dhaka', district:'ঢাকা', cat:'mosque', months:'11-3', bestMonths:'11-3', note:'ঐতিহাসিক মসজিদ' },
+  { id:7, name:'বড় কাটরা', nameEn:'Bara Katra', div:'dhaka', district:'ঢাকা', cat:'heritage', months:'11-2', bestMonths:'11-2', note:'মুঘল যুগের কারাগার' },
+  { id:8, name:'ছোট কাটরা', nameEn:'Choto Katra', div:'dhaka', district:'ঢাকা', cat:'heritage', months:'11-2', bestMonths:'11-2', note:'মুঘল স্থাপত্য' },
+  { id:9, name:'বাহাদুর শাহ পার্ক', nameEn:'Bahadur Shah Park', div:'dhaka', district:'ঢাকা', cat:'heritage', months:'11-3', bestMonths:'11-3', note:'ঐতিহাসিক পার্ক' },
+  { id:10, name:'বালধা গার্ডেন', nameEn:'Baldha Garden', div:'dhaka', district:'ঢাকা', cat:'heritage', months:'11-3', bestMonths:'11-3', note:'পুরোনো উদ্যান' },
+
+  // Narayanganj
+  { id:11, name:'সোনারগাঁও', nameEn:'Sonargaon', div:'dhaka', district:'নারায়ণগঞ্জ', cat:'heritage', months:'11-2', bestMonths:'11-2', photo:'সকাল', note:'প্রাচীন রাজধানী, মসলিন বাণিজ্যের কেন্দ্র', top:true },
+  { id:12, name:'পানাম নগর', nameEn:'Panam City', div:'dhaka', district:'নারায়ণগঞ্জ', cat:'heritage', months:'12-2', bestMonths:'12-2', photo:'সকাল ও বিকেল', note:'প্রায় ৫০টি বণিক প্রাসাদ নিয়ে গঠিত', top:true },
+  { id:13, name:'গোয়ালদী মসজিদ', nameEn:'Goaldi Mosque', div:'dhaka', district:'নারায়ণগঞ্জ', cat:'mosque', months:'11-3', bestMonths:'11-3', note:'সুলতানি স্থাপত্য' },
+  { id:14, name:'সোনাকান্দা দুর্গ', nameEn:'Sonakanda Fort', div:'dhaka', district:'নারায়ণগঞ্জ', cat:'heritage', months:'11-2', bestMonths:'11-2', note:'নদী দুর্গ' },
+  { id:15, name:'লোক ও কারুশিল্প জাদুঘর', nameEn:'Folk Art Museum', div:'dhaka', district:'নারায়ণগঞ্জ', cat:'culture', months:'11-3', bestMonths:'11-3', note:'বাংলার লোকশিল্প' },
+  { id:16, name:'বারদী', nameEn:'Bardi', div:'dhaka', district:'নারায়ণগঞ্জ', cat:'culture', months:'11-3', bestMonths:'11-3', note:'লোকনাথ ব্রহ্মচারীর আশ্রম' },
+  { id:17, name:'মেঘনা নদী', nameEn:'Meghna River', div:'dhaka', district:'নারায়ণগঞ্জ', cat:'river', months:'11-3', bestMonths:'11-3', note:'বিশাল নদী' },
+  { id:18, name:'শীতলক্ষ্যা নদী', nameEn:'Shitalakshya River', div:'dhaka', district:'নারায়ণগঞ্জ', cat:'river', months:'11-3', bestMonths:'11-3', note:'ঐতিহাসিক নদী' },
+
+  // Manikganj
+  { id:19, name:'বালিয়াটি জমিদারবাড়ি', nameEn:'Baliati Palace', div:'dhaka', district:'মানিকগঞ্জ', cat:'rajbari', months:'11-2', bestMonths:'11-2', photo:'বিকেল', note:'বিশাল জমিদারবাড়ি' },
+  { id:20, name:'আরিচা ঘাট', nameEn:'Aricha Ghat', div:'dhaka', district:'মানিকগঞ্জ', cat:'river', months:'11-3', bestMonths:'11-3', note:'পদ্মা-যমুনার নদীজীবন' },
+  { id:21, name:'যমুনা চরাঞ্চল', nameEn:'Jamuna Char', div:'dhaka', district:'মানিকগঞ্জ', cat:'char', months:'1-3', bestMonths:'1-3', note:'বিস্তৃত চরাঞ্চল' },
+
+  // Munshiganj
+  { id:22, name:'ইদ্রাকপুর কেল্লা', nameEn:'Idrakpur Fort', div:'dhaka', district:'মুন্সীগঞ্জ', cat:'heritage', months:'11-2', bestMonths:'11-2', note:'মুঘল দুর্গ' },
+  { id:23, name:'বাবা আদম মসজিদ', nameEn:'Baba Adam Mosque', div:'dhaka', district:'মুন্সীগঞ্জ', cat:'mosque', months:'11-3', bestMonths:'11-3', note:'সুলতানি ঐতিহ্য' },
+  { id:24, name:'রামপাল', nameEn:'Rampal', div:'dhaka', district:'মুন্সীগঞ্জ', cat:'arch', months:'11-2', bestMonths:'11-2', note:'সেন যুগের ইতিহাস' },
+  { id:25, name:'পদ্মা নদী (মুন্সীগঞ্জ)', nameEn:'Padma River (Munshiganj)', div:'dhaka', district:'মুন্সীগঞ্জ', cat:'river', months:'11-3', bestMonths:'11-3', note:'বিশাল পদ্মা' },
+
+  // Gazipur
+  { id:26, name:'ভাওয়াল জাতীয় উদ্যান', nameEn:'Bhawal National Park', div:'dhaka', district:'গাজীপুর', cat:'forest', months:'11-2', bestMonths:'11-2', photo:'ভোর', note:'ঢাকার সবচেয়ে সহজলভ্য বনাঞ্চল', top:true },
+  { id:27, name:'ভাওয়াল রাজবাড়ি', nameEn:'Bhawal Rajbari', div:'dhaka', district:'গাজীপুর', cat:'rajbari', months:'11-2', bestMonths:'11-2', note:'ঐতিহাসিক রাজবাড়ি' },
+  { id:28, name:'রাজেন্দ্রপুর বনাঞ্চল', nameEn:'Rajendrapur Forest', div:'dhaka', district:'গাজীপুর', cat:'forest', months:'10-2', bestMonths:'10-2', note:'শাল বনাঞ্চল' },
+
+  // Tangail
+  { id:29, name:'পাকুটিয়া জমিদারবাড়ি', nameEn:'Pakutia Zamindarbari', div:'dhaka', district:'টাঙ্গাইল', cat:'rajbari', months:'11-2', bestMonths:'11-2', note:'ঐতিহাসিক জমিদার বাড়ি' },
+  { id:30, name:'নাগরপুর জমিদারবাড়ি', nameEn:'Nagarpur Zamindarbari', div:'dhaka', district:'টাঙ্গাইল', cat:'rajbari', months:'11-2', bestMonths:'11-2', note:'জমিদার প্রাসাদ' },
+  { id:31, name:'মহেরা জমিদারবাড়ি', nameEn:'Mohera Zamindarbari', div:'dhaka', district:'টাঙ্গাইল', cat:'rajbari', months:'11-2', bestMonths:'11-2', note:'পুলিশ ট্রেনিং সেন্টার' },
+  { id:32, name:'যমুনা নদী (টাঙ্গাইল)', nameEn:'Jamuna River (Tangail)', div:'dhaka', district:'টাঙ্গাইল', cat:'river', months:'11-3', bestMonths:'11-3', note:'বিশাল নদী' },
+
+  // ══ MYMENSINGH DIVISION ══
+  { id:33, name:'শশী লজ', nameEn:'Shashi Lodge', div:'mymenshingh', district:'ময়মনসিংহ', cat:'rajbari', months:'11-2', bestMonths:'11-2', photo:'বিকেল', note:'মহারাজা শশীকান্ত আচার্যের প্রাসাদ', top:true },
+  { id:34, name:'মুক্তাগাছা রাজবাড়ি', nameEn:'Muktagacha Rajbari', div:'mymenshingh', district:'ময়মনসিংহ', cat:'rajbari', months:'11-2', bestMonths:'11-2', note:'ঐতিহাসিক রাজবাড়ি' },
+  { id:35, name:'জয়নুল আবেদীন পার্ক', nameEn:'Zainul Abedin Park', div:'mymenshingh', district:'ময়মনসিংহ', cat:'culture', months:'11-2', bestMonths:'11-2', note:'শিল্পী জয়নুলের স্মরণে' },
+  { id:36, name:'পুরাতন ব্রহ্মপুত্র নদ', nameEn:'Old Brahmaputra River', div:'mymenshingh', district:'ময়মনসিংহ', cat:'river', months:'11-3', bestMonths:'11-3', note:'ঐতিহাসিক নদ' },
+  { id:37, name:'আলেকজান্ডার ক্যাসেল', nameEn:'Alexander Castle', div:'mymenshingh', district:'ময়মনসিংহ', cat:'heritage', months:'11-2', bestMonths:'11-2', note:'ঔপনিবেশিক স্থাপত্য' },
+  { id:38, name:'কৃষি বিশ্ববিদ্যালয় ক্যাম্পাস', nameEn:'Agricultural University Campus', div:'mymenshingh', district:'ময়মনসিংহ', cat:'heritage', months:'11-2', bestMonths:'11-2', note:'সুন্দর ক্যাম্পাস' },
+
+  // Netrakona
+  { id:39, name:'সুসং দুর্গাপুর', nameEn:'Susang Durgapur', div:'mymenshingh', district:'নেত্রকোনা', cat:'hill', months:'6-9', bestMonths:'6-9', note:'পাহাড়, নদী, আদিবাসী সংস্কৃতি' },
+  { id:40, name:'সোমেশ্বরী নদী', nameEn:'Someshwari River', div:'mymenshingh', district:'নেত্রকোনা', cat:'river', months:'6-9', bestMonths:'6-9', note:'স্বচ্ছ পানির জন্য বিখ্যাত' },
+  { id:41, name:'চীনামাটির পাহাড়', nameEn:'China Clay Hills', div:'mymenshingh', district:'নেত্রকোনা', cat:'hill', months:'6-9', bestMonths:'6-9', note:'বিরিশিরি অঞ্চল' },
+  { id:42, name:'রানিখং মিশন', nameEn:'Rankhong Mission', div:'mymenshingh', district:'নেত্রকোনা', cat:'heritage', months:'11-3', bestMonths:'11-3', note:'পাহাড়ি মিশন' },
+
+  // Kishoreganj
+  { id:43, name:'নিকলী হাওর', nameEn:'Nikli Haor', div:'mymenshingh', district:'কিশোরগঞ্জ', cat:'haor', months:'7-8', bestMonths:'7-8', note:'বর্ষায় সমুদ্রের মতো' },
+  { id:44, name:'মিঠামইন', nameEn:'Mithamain', div:'mymenshingh', district:'কিশোরগঞ্জ', cat:'haor', months:'7-8', bestMonths:'7-8', note:'হাওরের জনপদ' },
+  { id:45, name:'ইটনা', nameEn:'Itna', div:'mymenshingh', district:'কিশোরগঞ্জ', cat:'haor', months:'7-8', bestMonths:'7-8', note:'হাওর অঞ্চল' },
+  { id:46, name:'অষ্টগ্রাম', nameEn:'Austagram', div:'mymenshingh', district:'কিশোরগঞ্জ', cat:'haor', months:'7-8', bestMonths:'7-8', note:'হাওরের ঐতিহ্যবাহী জনপদ' },
+  { id:47, name:'পাগলা মসজিদ', nameEn:'Pagla Mosque', div:'mymenshingh', district:'কিশোরগঞ্জ', cat:'mosque', months:'11-3', bestMonths:'11-3', note:'বিখ্যাত মসজিদ' },
+
+  // Jamalpur
+  { id:48, name:'দেওয়ানগঞ্জ চরাঞ্চল', nameEn:'Dewanganj Char', div:'mymenshingh', district:'জামালপুর', cat:'char', months:'1-3', bestMonths:'1-3', note:'যমুনা চরাঞ্চল' },
+  { id:49, name:'বাহাদুরাবাদ ঘাট', nameEn:'Bahadurabad Ghat', div:'mymenshingh', district:'জামালপুর', cat:'river', months:'11-3', bestMonths:'11-3', note:'ঐতিহাসিক নদীঘাট' },
+
+  // Sherpur
+  { id:50, name:'গজনী অবকাশ', nameEn:'Gajni Obokash', div:'mymenshingh', district:'শেরপুর', cat:'forest', months:'11-3', bestMonths:'11-3', note:'পাহাড়ি বনাঞ্চল' },
+  { id:51, name:'গারো পাহাড়', nameEn:'Garo Hills', div:'mymenshingh', district:'শেরপুর', cat:'hill', months:'5-6', bestMonths:'5-6', note:'গারো পাহাড়ের অংশ' },
+
+  // ══ SYLHET DIVISION ══
+  // Sylhet District
+  { id:52, name:'জাফলং', nameEn:'Jaflong', div:'sylhet', district:'সিলেট', cat:'border', months:'6-9', bestMonths:'6-9', photo:'ভোর ও বিকেল', note:'খাসিয়া পাহাড়, পিয়াইন নদী, পাথর ও মেঘের খেলা', top:true },
+  { id:53, name:'সংগ্রামপুঞ্জি খাসিয়া গ্রাম', nameEn:'Sanggrampunji Khasi Village', div:'sylhet', district:'সিলেট', cat:'culture', months:'6-9', bestMonths:'6-9', note:'আদিবাসী জীবন' },
+  { id:54, name:'বিছানাকান্দি', nameEn:'Bichanakandi', div:'sylhet', district:'সিলেট', cat:'waterfall', months:'6-8', bestMonths:'6-8', photo:'মেঘলা দিন', note:'পাহাড়ি ঝরনাধারা ও পাথর', top:true },
+  { id:55, name:'পান্থুমাই', nameEn:'Panthumai', div:'sylhet', district:'সিলেট', cat:'border', months:'6-9', bestMonths:'6-9', note:'সীমান্ত গ্রাম' },
+  { id:56, name:'বড়হিল ঝরনা', nameEn:'Borohill Waterfall', div:'sylhet', district:'সিলেট', cat:'waterfall', months:'6-9', bestMonths:'6-9', note:'বর্ষার ঝরনা' },
+  { id:57, name:'লক্ষণছড়া', nameEn:'Lakshanachara', div:'sylhet', district:'সিলেট', cat:'waterfall', months:'6-9', bestMonths:'6-9', note:'কম পরিচিত প্রকৃতি স্পট' },
+  { id:58, name:'ভোলাগঞ্জ সাদা পাথর', nameEn:'Volaganj White Stones', div:'sylhet', district:'সিলেট', cat:'river', months:'6-9', bestMonths:'6-9', note:'স্বচ্ছ জল ও সাদা নুড়িপাথর', top:true },
+  { id:59, name:'উৎমাছড়া', nameEn:'Utomachara', div:'sylhet', district:'সিলেট', cat:'waterfall', months:'6-9', bestMonths:'6-9', note:'ট্রেকিং ও ঝরনা' },
+  { id:60, name:'তুরংছড়া', nameEn:'Turangchara', div:'sylhet', district:'সিলেট', cat:'waterfall', months:'6-9', bestMonths:'6-9', note:'বর্ষার সৌন্দর্য' },
+  { id:61, name:'লোভাছড়া', nameEn:'Lovachara', div:'sylhet', district:'সিলেট', cat:'tea', months:'10-3', bestMonths:'10-3', note:'পুরোনো চা-বাগান অঞ্চল, নদী ও বন' },
+  { id:62, name:'শাহজালাল দরগাহ', nameEn:'Shahjalal Dargah', div:'sylhet', district:'সিলেট', cat:'mosque', months:'11-3', bestMonths:'11-3', note:'ধর্মীয় ও ঐতিহাসিক গুরুত্ব' },
+  { id:63, name:'শাহপরান দরগাহ', nameEn:'Shahparan Dargah', div:'sylhet', district:'সিলেট', cat:'mosque', months:'11-3', bestMonths:'11-3', note:'ঐতিহাসিক দরগাহ' },
+  { id:64, name:'কীন ব্রিজ', nameEn:'Keen Bridge', div:'sylhet', district:'সিলেট', cat:'heritage', months:'11-3', bestMonths:'11-3', note:'সুরমা নদীর প্রতীক' },
+  { id:65, name:'আলী আমজাদের ঘড়ি', nameEn:'Ali Amjad Clock', div:'sylhet', district:'সিলেট', cat:'heritage', months:'11-3', bestMonths:'11-3', note:'ঔপনিবেশিক ঐতিহ্য' },
+  { id:66, name:'সুরমা নদীর তীর', nameEn:'Surma River Bank', div:'sylhet', district:'সিলেট', cat:'river', months:'11-3', bestMonths:'11-3', photo:'সন্ধ্যা', note:'সন্ধ্যাকালীন ফটোগ্রাফি' },
+  { id:67, name:'রাতারগুল', nameEn:'Ratargul', div:'sylhet', district:'সিলেট', cat:'forest', months:'6-9', bestMonths:'6-9', note:'জলাবন, বাংলাদেশের সুন্দরবন', top:true },
+  { id:68, name:'লালাখাল', nameEn:'Lalaakhal', div:'sylhet', district:'সিলেট', cat:'river', months:'11-3', bestMonths:'11-3', note:'নীল পানির নদী', top:true },
+
+  // Sunamganj
+  { id:69, name:'টাঙ্গুয়ার হাওর', nameEn:"Tanguar Haor", div:'sylhet', district:'সুনামগঞ্জ', cat:'haor', months:'7-8', bestMonths:'7-8', photo:'সূর্যোদয় ও সূর্যাস্ত', note:'বর্ষায় জলময় সমুদ্রের মতো দৃশ্য', top:true },
+  { id:70, name:'টেকেরঘাট', nameEn:'Tekerghat', div:'sylhet', district:'সুনামগঞ্জ', cat:'border', months:'6-2', bestMonths:'6-2', note:'চুনাপাথর পাহাড়, নদী ও সীমান্ত' },
+  { id:71, name:'নীলাদ্রি লেক', nameEn:'Niladri Lake', div:'sylhet', district:'সুনামগঞ্জ', cat:'lake', months:'8-9', bestMonths:'8-9', note:'নীল পানির জন্য বিখ্যাত', top:true },
+  { id:72, name:'বারেক টিলা', nameEn:'Barek Tila', div:'sylhet', district:'সুনামগঞ্জ', cat:'hill', months:'6-9', bestMonths:'6-9', note:'সূর্যাস্ত দর্শন' },
+  { id:73, name:'যাদুকাটা নদী', nameEn:'Jadukota River', div:'sylhet', district:'সুনামগঞ্জ', cat:'river', months:'6-9', bestMonths:'6-9', note:'বাংলাদেশের অন্যতম সুন্দর নদী', top:true },
+  { id:74, name:'শনির হাওর', nameEn:'Shonir Haor', div:'sylhet', district:'সুনামগঞ্জ', cat:'haor', months:'7-9', bestMonths:'7-9', note:'বর্ষার হাওর' },
+  { id:75, name:'দেখার হাওর', nameEn:'Dekhar Haor', div:'sylhet', district:'সুনামগঞ্জ', cat:'haor', months:'7-9', bestMonths:'7-9', note:'সুনামগঞ্জের হাওর' },
+  { id:76, name:'পাটলাই হাওর', nameEn:'Patlai Haor', div:'sylhet', district:'সুনামগঞ্জ', cat:'haor', months:'7-9', bestMonths:'7-9', note:'হাওরের জলরাশি' },
+
+  // Moulvibazar
+  { id:77, name:'লাওয়াছড়া জাতীয় উদ্যান', nameEn:'Lawachara National Park', div:'sylhet', district:'মৌলভীবাজার', cat:'forest', months:'10-3', bestMonths:'10-3', photo:'ভোর', note:'শ্রীমঙ্গলের বন', top:true },
+  { id:78, name:'মাধবপুর লেক', nameEn:'Madhavpur Lake', div:'sylhet', district:'মৌলভীবাজার', cat:'lake', months:'11-2', bestMonths:'11-2', note:'সুন্দর লেক' },
+  { id:79, name:'হামহাম জলপ্রপাত', nameEn:'Hamham Waterfall', div:'sylhet', district:'মৌলভীবাজার', cat:'waterfall', months:'6-9', bestMonths:'6-9', note:'গভীর বনের ঝরনা', top:true },
+  { id:80, name:'বাইক্কা বিল', nameEn:'Baikka Bil', div:'sylhet', district:'মৌলভীবাজার', cat:'haor', months:'12-2', bestMonths:'12-2', note:'পরিযায়ী পাখির অভয়ারণ্য' },
+  { id:81, name:'ফিনলে চা-বাগান', nameEn:'Finlay Tea Garden', div:'sylhet', district:'মৌলভীবাজার', cat:'tea', months:'10-3', bestMonths:'10-3', note:'বিখ্যাত চা-বাগান' },
+  { id:82, name:'মালনীছড়া চা-বাগান', nameEn:'Malnichara Tea Garden', div:'sylhet', district:'মৌলভীবাজার', cat:'tea', months:'10-3', bestMonths:'10-3', note:'এশিয়ার প্রাচীনতম চা-বাগান', top:true },
+  { id:83, name:'লাক্কাতুরা চা-বাগান', nameEn:'Lakkatura Tea Garden', div:'sylhet', district:'মৌলভীবাজার', cat:'tea', months:'4,10-3', bestMonths:'4,10-3', note:'শহরের কাছাকাছি চা-বাগান' },
+  { id:84, name:'আদমপুর বন', nameEn:'Adampur Forest', div:'sylhet', district:'মৌলভীবাজার', cat:'forest', months:'10-3', bestMonths:'10-3', note:'বনাঞ্চল' },
+  { id:85, name:'খাসিয়া পল্লী', nameEn:'Khasia Palli', div:'sylhet', district:'মৌলভীবাজার', cat:'culture', months:'10-3', bestMonths:'10-3', note:'আদিবাসী খাসিয়া গ্রাম' },
+  { id:86, name:'হাকালুকি হাওর', nameEn:'Hakaluki Haor', div:'sylhet', district:'মৌলভীবাজার', cat:'haor', months:'7-9', bestMonths:'7-9', note:'বাংলাদেশের বৃহত্তম হাওর', top:true },
+
+  // Habiganj
+  { id:87, name:'সাতছড়ি জাতীয় উদ্যান', nameEn:'Satchari National Park', div:'sylhet', district:'হবিগঞ্জ', cat:'forest', months:'11-2', bestMonths:'11-2', note:'বনাঞ্চল', top:true },
+  { id:88, name:'রেমা-কালেঙ্গা বনাঞ্চল', nameEn:'Rema Kalenga Forest', div:'sylhet', district:'হবিগঞ্জ', cat:'forest', months:'11-2', bestMonths:'11-2', note:'বন্যপ্রাণী অভয়ারণ্য' },
+  { id:89, name:'বানিয়াচং গ্রাম', nameEn:'Baniachong Village', div:'sylhet', district:'হবিগঞ্জ', cat:'culture', months:'11-3', bestMonths:'11-3', note:'বিশ্বের বৃহত্তম গ্রাম হিসেবে পরিচিত' },
+
+  // ══ CHITTAGONG DIVISION ══
+  // Chittagong
+  { id:90, name:'পতেঙ্গা সমুদ্র সৈকত', nameEn:'Patenga Sea Beach', div:'chittagong', district:'চট্টগ্রাম', cat:'sea', months:'11-3', bestMonths:'11-3', photo:'সূর্যাস্ত', note:'বিমান অবতরণ দৃশ্য, সমুদ্রতীরের শহুরে লাইফ' },
+  { id:91, name:"ফয়'স লেক", nameEn:"Foy's Lake", div:'chittagong', district:'চট্টগ্রাম', cat:'lake', months:'11-3', bestMonths:'11-3', photo:'বিকেল', note:'পাহাড়ি লেক ও পার্ক' },
+  { id:92, name:'বাটালি হিল', nameEn:'Batali Hill', div:'chittagong', district:'চট্টগ্রাম', cat:'hill', months:'11-3', bestMonths:'11-3', note:'পুরো শহরের প্যানোরামা ভিউ' },
+  { id:93, name:'আন্দরকিল্লা শাহী জামে মসজিদ', nameEn:'Anderkilla Shahi Mosque', div:'chittagong', district:'চট্টগ্রাম', cat:'mosque', months:'11-3', bestMonths:'11-3', note:'সুলতানি যুগ' },
+
+  // Coxs Bazar
+  { id:94, name:'কক্সবাজার সমুদ্র সৈকত', nameEn:"Cox's Bazar Beach", div:'chittagong', district:'কক্সবাজার', cat:'sea', months:'11-3', bestMonths:'11-3', photo:'ভোর ও সূর্যাস্ত', note:'পৃথিবীর দীর্ঘতম সমুদ্র সৈকত', top:true },
+  { id:95, name:'ইনানী বিচ', nameEn:'Inani Beach', div:'chittagong', district:'কক্সবাজার', cat:'sea', months:'11-3', bestMonths:'11-3', note:'পাথুরে সৈকত', top:true },
+  { id:96, name:'হিমছড়ি', nameEn:'Himchari', div:'chittagong', district:'কক্সবাজার', cat:'waterfall', months:'11-3', bestMonths:'11-3', note:'পাহাড় + জলপ্রপাত' },
+  { id:97, name:'রামু', nameEn:'Ramu', div:'chittagong', district:'কক্সবাজার', cat:'mosque', months:'11-3', bestMonths:'11-3', note:'বৌদ্ধ মন্দির ও প্যাগোডা' },
+  { id:98, name:'মহেশখালী দ্বীপ', nameEn:'Maheshkhali Island', div:'chittagong', district:'কক্সবাজার', cat:'island', months:'11-3', bestMonths:'11-3', note:'পাহাড় + সমুদ্র' },
+  { id:99, name:'সোনাদিয়া দ্বীপ', nameEn:'Sonadia Island', div:'chittagong', district:'কক্সবাজার', cat:'island', months:'11-3', bestMonths:'11-3', note:'কাঁচা প্রকৃতি' },
+  { id:100, name:'কুতুবদিয়া দ্বীপ', nameEn:'Kutubdia Island', div:'chittagong', district:'কক্সবাজার', cat:'island', months:'11-3', bestMonths:'11-3', note:'বাতিঘর ও সমুদ্র জীবন', top:true },
+  { id:101, name:'সেন্ট মার্টিন দ্বীপ', nameEn:"Saint Martin's Island", div:'chittagong', district:'কক্সবাজার', cat:'island', months:'11-2', bestMonths:'11-2', note:'বাংলাদেশের একমাত্র প্রবাল দ্বীপ', top:true },
+
+  // Bandarban
+  { id:102, name:'নীলগিরি', nameEn:'Nilgiri Hills', div:'chittagong', district:'বান্দরবান', cat:'hill', months:'10-2', bestMonths:'10-2', note:'মেঘের মধ্যে পাহাড়', top:true },
+  { id:103, name:'নীলাচল', nameEn:'Nilachal', div:'chittagong', district:'বান্দরবান', cat:'hill', months:'10-2', bestMonths:'10-2', note:'সূর্যাস্ত দর্শন' },
+  { id:104, name:'কেওক্রাডং', nameEn:'Keokradong', div:'chittagong', district:'বান্দরবান', cat:'hill', months:'10-2', bestMonths:'10-2', note:'উচ্চতম ট্রেকিং স্পটগুলোর একটি' },
+  { id:105, name:'বগালেক', nameEn:'Boga Lake', div:'chittagong', district:'বান্দরবান', cat:'lake', months:'10-2', bestMonths:'10-2', note:'পাহাড়ি রহস্যময় লেক' },
+  { id:106, name:'নাফাখুম জলপ্রপাত', nameEn:'Nafakhum Waterfall', div:'chittagong', district:'বান্দরবান', cat:'waterfall', months:'10-11', bestMonths:'10-11', note:'বাংলাদেশের অন্যতম শক্তিশালী ঝরনা', top:true },
+  { id:107, name:'রেমাক্রি', nameEn:'Remakri', div:'chittagong', district:'বান্দরবান', cat:'waterfall', months:'10-11', bestMonths:'10-11', note:'ঝরনা ও পাহাড়' },
+  { id:108, name:'থানচি', nameEn:'Thanchi', div:'chittagong', district:'বান্দরবান', cat:'hill', months:'10-2', bestMonths:'10-2', note:'ট্রেকিং ও নদী' },
+
+  // Rangamati
+  { id:109, name:'কাপ্তাই লেক', nameEn:'Kaptai Lake', div:'chittagong', district:'রাঙামাটি', cat:'lake', months:'10-3', bestMonths:'10-3', note:'দক্ষিণ এশিয়ার অন্যতম বড় কৃত্রিম লেক', top:true },
+  { id:110, name:'সাজেক ভ্যালি', nameEn:'Sajek Valley', div:'chittagong', district:'রাঙামাটি', cat:'hill', months:'9-2', bestMonths:'9-2', note:'মেঘের রাজ্য', top:true },
+  { id:111, name:'শুভলং ঝরনা', nameEn:'Shublong Waterfall', div:'chittagong', district:'রাঙামাটি', cat:'waterfall', months:'7-10', bestMonths:'7-10', note:'লেকের পাশে ঝরনা', top:true },
+  { id:112, name:'ঝুলন্ত ব্রিজ রাঙামাটি', nameEn:'Hanging Bridge Rangamati', div:'chittagong', district:'রাঙামাটি', cat:'heritage', months:'10-3', bestMonths:'10-3', note:'হ্যাঙ্গিং ব্রিজ' },
+
+  // Khagrachhari
+  { id:113, name:'আলুটিলা গুহা', nameEn:'Alutig Cave', div:'chittagong', district:'খাগড়াছড়ি', cat:'hill', months:'11-3', bestMonths:'11-3', note:'প্রাকৃতিক গুহা' },
+  { id:114, name:'রিসাং ঝরনা', nameEn:'Risang Waterfall', div:'chittagong', district:'খাগড়াছড়ি', cat:'waterfall', months:'6-9', bestMonths:'6-9', note:'পাহাড়ি জলপ্রপাত', top:true },
+  { id:115, name:'দিঘিনালা', nameEn:'Dighinala', div:'chittagong', district:'খাগড়াছড়ি', cat:'hill', months:'11-3', bestMonths:'11-3', note:'নদী ও পাহাড়' },
+
+  // Comilla
+  { id:116, name:'ময়নামতি ধ্বংসাবশেষ', nameEn:'Mainamati Ruins', div:'chittagong', district:'কুমিল্লা', cat:'arch', months:'11-2', bestMonths:'11-2', note:'বৌদ্ধ প্রত্নতত্ত্ব', top:true },
+  { id:117, name:'শালবন বিহার', nameEn:'Shalban Vihara', div:'chittagong', district:'কুমিল্লা', cat:'arch', months:'11-2', bestMonths:'11-2', note:'প্রাচীন বিহার', top:true },
+  { id:118, name:'লালমাই পাহাড়', nameEn:'Lalmai Hill', div:'chittagong', district:'কুমিল্লা', cat:'hill', months:'11-2', bestMonths:'11-2', note:'পাহাড় + ইতিহাস' },
+
+  // Chandpur
+  { id:119, name:'মেঘনা মোহনা (চাঁদপুর)', nameEn:'Meghna Estuary Chandpur', div:'chittagong', district:'চাঁদপুর', cat:'river', months:'11-12', bestMonths:'11-12', note:'বাংলাদেশের সবচেয়ে বড় নদী মিলনস্থল', top:true },
+  { id:120, name:'হরিণা ফেরিঘাট', nameEn:'Harina Ferry Ghat', div:'chittagong', district:'চাঁদপুর', cat:'river', months:'11-3', bestMonths:'11-3', note:'নদী দৃশ্য' },
+
+  // Noakhali
+  { id:121, name:'নিঝুম দ্বীপ', nameEn:'Nijhum Dwip', div:'chittagong', district:'নোয়াখালী', cat:'island', months:'11-2', bestMonths:'11-2', note:'হরিণ, বন ও শান্ত সৈকত', top:true },
+  { id:122, name:'হাতিয়া দ্বীপ', nameEn:'Hatia Island', div:'chittagong', district:'নোয়াখালী', cat:'island', months:'11-2', bestMonths:'11-2', note:'বড় উপকূলীয় দ্বীপ', top:true },
+
+  // Brahmanbaria
+  { id:123, name:'তিতাস নদী', nameEn:'Titas River', div:'chittagong', district:'ব্রাহ্মণবাড়িয়া', cat:'river', months:'11-3', bestMonths:'11-3', note:'সাহিত্য ও ইতিহাস' },
+
+  // Feni
+  { id:124, name:'মুহুরী প্রজেক্ট', nameEn:'Muhuri Project', div:'chittagong', district:'ফেনী', cat:'river', months:'11-3', bestMonths:'11-3', note:'নদী বাঁধ ও সবুজ এলাকা' },
+
+  // ══ KHULNA DIVISION ══
+  // Bagerhat
+  { id:125, name:'ষাট গম্বুজ মসজিদ', nameEn:'Sixty Dome Mosque', div:'khulna', district:'বাগেরহাট', cat:'mosque', months:'11-2', bestMonths:'11-2', photo:'সকাল + গোল্ডেন আওয়ার', note:'ইউনেস্কো বিশ্ব ঐতিহ্য', top:true },
+  { id:126, name:'খান জাহান আলী সমাধি', nameEn:'Khan Jahan Ali Tomb', div:'khulna', district:'বাগেরহাট', cat:'mosque', months:'11-2', bestMonths:'11-2', note:'ধর্মীয় ঐতিহ্য' },
+  { id:127, name:'সিঙ্গাইর মসজিদ', nameEn:'Singair Mosque', div:'khulna', district:'বাগেরহাট', cat:'mosque', months:'11-2', bestMonths:'11-2', note:'মুঘল-পূর্ব স্থাপত্য' },
+
+  // Sundarbans
+  { id:128, name:'সুন্দরবন', nameEn:'Sundarbans', div:'khulna', district:'বাগেরহাট/খুলনা/সাতক্ষীরা', cat:'forest', months:'11-2', bestMonths:'11-2', photo:'সকালের কুয়াশা', note:'বিশ্বের বৃহত্তম ম্যানগ্রোভ বন, রয়েল বেঙ্গল টাইগার', top:true },
+  { id:129, name:'কটকা', nameEn:'Kotka', div:'khulna', district:'সুন্দরবন', cat:'forest', months:'11-2', bestMonths:'11-2', note:'সুন্দরবনের মূল স্পট', top:true },
+  { id:130, name:'কচিখালি', nameEn:'Kachikhali', div:'khulna', district:'সুন্দরবন', cat:'forest', months:'2,1', bestMonths:'2,1', note:'সুন্দরবনের হরিণ অভয়ারণ্য', top:true },
+  { id:131, name:'হারবাড়িয়া', nameEn:'Harbaria', div:'khulna', district:'সুন্দরবন', cat:'forest', months:'11-2', bestMonths:'11-2', note:'পাখি দর্শন', top:true },
+  { id:132, name:'দুবলার চর', nameEn:'Dublar Char', div:'khulna', district:'সুন্দরবন', cat:'island', months:'11-1', bestMonths:'11-1', note:'শুঁটকি মৌসুম ও উপকূল', top:true },
+  { id:133, name:'হিরণ পয়েন্ট', nameEn:'Hiron Point', div:'khulna', district:'সুন্দরবন', cat:'forest', months:'11-2', bestMonths:'11-2', note:'সুন্দরবনের গভীর অঞ্চল' },
+  { id:134, name:'করমজল', nameEn:'Koromjal', div:'khulna', district:'সুন্দরবন', cat:'forest', months:'11-3', bestMonths:'11-3', note:'কুমির ও হরিণ কেন্দ্র' },
+
+  // Khulna
+  { id:135, name:'রূপসা নদী', nameEn:'Rupsha River', div:'khulna', district:'খুলনা', cat:'river', months:'11-3', bestMonths:'11-3', note:'সূর্যাস্ত দর্শন' },
+
+  // Satkhira
+  { id:136, name:'শ্যামনগর সুন্দরবন রুট', nameEn:'Shyamnagar Sundarbans Route', div:'khulna', district:'সাতক্ষীরা', cat:'forest', months:'6,11-2', bestMonths:'11-2', note:'সুন্দরবনের পশ্চিম অংশ' },
+  { id:137, name:'কালিন্দী নদী', nameEn:'Kalindi River', div:'khulna', district:'সাতক্ষীরা', cat:'river', months:'11-3', bestMonths:'11-3', note:'সীমান্ত নদী' },
+
+  // Kushtia
+  { id:138, name:'লালন শাহ মাজার', nameEn:'Lalon Shah Mazar', div:'khulna', district:'কুষ্টিয়া', cat:'culture', months:'3,10', bestMonths:'3,10', note:'বাউল সংস্কৃতি কেন্দ্র', top:true },
+  { id:139, name:'ছেঁউড়িয়া আখড়া', nameEn:'Chheuria Akhara', div:'khulna', district:'কুষ্টিয়া', cat:'culture', months:'3', bestMonths:'3', note:'ফকিরি দর্শন' },
+  { id:140, name:'গড়াই নদী', nameEn:'Gorai River', div:'khulna', district:'কুষ্টিয়া', cat:'river', months:'11-3', bestMonths:'11-3', note:'নদীভিত্তিক জীবন' },
+
+  // Narail
+  { id:141, name:'চিত্রা নদী', nameEn:'Chitra River', div:'khulna', district:'নড়াইল', cat:'river', months:'5,11-3', bestMonths:'11-3', note:'শিল্পী এস এম সুলতানের শহর' },
+  { id:142, name:'সুলতান মিউজিয়াম', nameEn:'Sultan Museum', div:'khulna', district:'নড়াইল', cat:'culture', months:'11-3', bestMonths:'11-3', note:'শিল্প ও নদীর মিলন' },
+
+  // Meherpur
+  { id:143, name:'মুজিবনগর স্মৃতিসৌধ', nameEn:'Mujibnagar Memorial', div:'khulna', district:'মেহেরপুর', cat:'heritage', months:'3-4', bestMonths:'3-4', note:'মুক্তিযুদ্ধের ইতিহাস' },
+
+  // Jhenaidah
+  { id:144, name:'কপোতাক্ষ নদ', nameEn:'Kapotakkha River', div:'khulna', district:'ঝিনাইদহ', cat:'river', months:'11-3', bestMonths:'11-3', note:'কবিতার নদী' },
+
+  // ══ RAJSHAHI DIVISION ══
+  // Rajshahi
+  { id:145, name:'বরেন্দ্র গবেষণা জাদুঘর', nameEn:'Varendra Research Museum', div:'rajshahi', district:'রাজশাহী', cat:'heritage', months:'11-2', bestMonths:'11-2', note:'পাল যুগের ভাস্কর্য ও ইতিহাস' },
+  { id:146, name:'পদ্মা নদী রাজশাহী', nameEn:'Padma River Rajshahi', div:'rajshahi', district:'রাজশাহী', cat:'river', months:'11-2', bestMonths:'11-2', photo:'সূর্যাস্ত', note:'বিশাল পদ্মা' },
+  { id:147, name:'পুঠিয়া মন্দির কমপ্লেক্স', nameEn:'Puthia Temple Complex', div:'rajshahi', district:'রাজশাহী', cat:'mosque', months:'11-2', bestMonths:'11-2', photo:'সকাল + বিকেল', note:'মন্দির নগরী', top:true },
+
+  // Naogaon
+  { id:148, name:'পাহাড়পুর বৌদ্ধ বিহার', nameEn:'Paharpur Buddhist Monastery', div:'rajshahi', district:'নওগাঁ', cat:'arch', months:'11-2', bestMonths:'11-2', note:'ইউনেস্কো বিশ্ব ঐতিহ্য, দক্ষিণ এশিয়ার অন্যতম বৃহৎ', top:true },
+
+  // Natore
+  { id:149, name:'নাটোর রাজবাড়ি', nameEn:'Natore Rajbari', div:'rajshahi', district:'নাটোর', cat:'rajbari', months:'11-2', bestMonths:'11-2', photo:'বিকেল', note:'ঐতিহাসিক রাজবাড়ি', top:true },
+  { id:150, name:'উত্তরা গণভবন', nameEn:'Uttara Ganabhaban', div:'rajshahi', district:'নাটোর', cat:'rajbari', months:'11-2', bestMonths:'11-2', note:'দিঘাপতিয়া রাজবাড়ি' },
+
+  // Chapainawabganj
+  { id:151, name:'ছোট সোনা মসজিদ', nameEn:'Choto Sona Mosque', div:'rajshahi', district:'চাঁপাইনবাবগঞ্জ', cat:'mosque', months:'5,11-2', bestMonths:'11-2', note:'সুলতানি স্থাপত্য', top:true },
+  { id:152, name:'বড় সোনা মসজিদ', nameEn:'Boro Sona Mosque', div:'rajshahi', district:'চাঁপাইনবাবগঞ্জ', cat:'mosque', months:'5,11-2', bestMonths:'11-2', note:'গৌড় অঞ্চলের সেরা মসজিদ', top:true },
+  { id:153, name:'তাহখানা কমপ্লেক্স', nameEn:'Tahkhana Complex', div:'rajshahi', district:'চাঁপাইনবাবগঞ্জ', cat:'arch', months:'11-2', bestMonths:'11-2', note:'গৌড়ের প্রত্নতত্ত্ব' },
+
+  // Bogra
+  { id:154, name:'মহাস্থানগড়', nameEn:'Mahasthangarh', div:'rajshahi', district:'বগুড়া', cat:'arch', months:'11-2', bestMonths:'11-2', note:'বাংলাদেশের প্রাচীনতম নগর সভ্যতার নিদর্শন', top:true },
+  { id:155, name:'গোকুল মেধ', nameEn:'Gokul Medh', div:'rajshahi', district:'বগুড়া', cat:'arch', months:'11-2', bestMonths:'11-2', note:'প্রাচীন স্থাপত্য', top:true },
+  { id:156, name:'বেহুলা লক্ষ্মীন্দর ভিটা', nameEn:'Behula Lakhindar Site', div:'rajshahi', district:'বগুড়া', cat:'arch', months:'11-2', bestMonths:'11-2', note:'পৌরাণিক ইতিহাস' },
+  { id:157, name:'ভাসুবিহার', nameEn:'Vasuvihara', div:'rajshahi', district:'বগুড়া', cat:'arch', months:'11-2', bestMonths:'11-2', note:'বৌদ্ধ বিহার' },
+
+  // Pabna
+  { id:158, name:'হার্ডিঞ্জ ব্রিজ', nameEn:'Hardinge Bridge', div:'rajshahi', district:'পাবনা', cat:'heritage', months:'11-2', bestMonths:'11-2', note:'ঔপনিবেশিক রেল সেতু' },
+
+  // Sirajganj
+  { id:159, name:'যমুনা নদী চরাঞ্চল (সিরাজগঞ্জ)', nameEn:'Jamuna River Char Sirajganj', div:'rajshahi', district:'সিরাজগঞ্জ', cat:'char', months:'9,1-3', bestMonths:'1-3', note:'বিশাল চরাঞ্চল ও সূর্যাস্ত ট্রিপ' },
+
+  // Joypurhat
+  { id:160, name:'জগদ্দল বিহার', nameEn:'Jagaddal Vihara', div:'rajshahi', district:'জয়পুরহাট', cat:'arch', months:'11-2', bestMonths:'11-2', note:'বৌদ্ধ প্রত্নতত্ত্ব' },
+
+  // ══ RANGPUR DIVISION ══
+  // Dinajpur
+  { id:161, name:'কান্তজিউ মন্দির', nameEn:'Kantajew Temple', div:'rangpur', district:'দিনাজপুর', cat:'mosque', months:'11-2', bestMonths:'11-2', photo:'সকাল (soft light)', note:'বাংলাদেশের সবচেয়ে সুন্দর টেরাকোটা শিল্প', top:true },
+  { id:162, name:'রামসাগর দিঘি', nameEn:'Ramsagar Lake', div:'rangpur', district:'দিনাজপুর', cat:'lake', months:'11-2', bestMonths:'11-2', note:'প্রাচীন বৃহৎ দিঘি', top:true },
+  { id:163, name:'সীতাকোট বিহার', nameEn:'Sitakot Vihara', div:'rangpur', district:'দিনাজপুর', cat:'arch', months:'11-2', bestMonths:'11-2', note:'বৌদ্ধ প্রত্নতত্ত্ব' },
+
+  // Rangpur
+  { id:164, name:'তাজহাট জমিদারবাড়ি', nameEn:'Tajhat Zamindarbari', div:'rangpur', district:'রংপুর', cat:'rajbari', months:'11-2', bestMonths:'11-2', photo:'বিকেল', note:'সুন্দর রাজবাড়ি', top:true },
+  { id:165, name:'তিস্তা নদী', nameEn:'Tista River', div:'rangpur', district:'রংপুর/লালমনিরহাট', cat:'river', months:'5,11-2', bestMonths:'11-2', note:'বাংলাদেশের অন্যতম শক্তিশালী নদী' },
+
+  // Gaibandha
+  { id:166, name:'ব্রহ্মপুত্র চর (গাইবান্ধা)', nameEn:'Brahmaputra Char Gaibandha', div:'rangpur', district:'গাইবান্ধা', cat:'char', months:'11-2', bestMonths:'11-2', note:'বিশাল বালুচর' },
+
+  // Kurigram
+  { id:167, name:'চিলমারী ঘাট', nameEn:'Chilmari Ghat', div:'rangpur', district:'কুড়িগ্রাম', cat:'river', months:'11-2', bestMonths:'11-2', note:'ব্রহ্মপুত্র নদী পোর্ট' },
+  { id:168, name:'ধরলা নদী', nameEn:'Dharla River', div:'rangpur', district:'কুড়িগ্রাম', cat:'river', months:'11-2', bestMonths:'11-2', note:'সুন্দর নদী' },
+
+  // Lalmonirhat
+  { id:169, name:'তিস্তা ব্যারেজ', nameEn:'Tista Barrage', div:'rangpur', district:'লালমনিরহাট', cat:'river', months:'11-2', bestMonths:'11-2', note:'জল নিয়ন্ত্রণ প্রকল্প', top:true },
+  { id:170, name:'দহগ্রাম-আঙ্গরপোতা', nameEn:'Dahagram Angarpota', div:'rangpur', district:'লালমনিরহাট', cat:'border', months:'11-2', bestMonths:'11-2', note:'ভারতীয় সীমান্ত এনক্লেভ' },
+
+  // Panchagarh
+  { id:171, name:'বাংলাবান্ধা জিরো পয়েন্ট', nameEn:'Banglabandha Zero Point', div:'rangpur', district:'পঞ্চগড়', cat:'border', months:'10-2', bestMonths:'12,1', note:'বাংলাদেশ-ভারত-নেপাল সীমান্ত ট্রায়াঙ্গেল', top:true },
+  { id:172, name:'তেঁতুলিয়া', nameEn:'Tetulia', div:'rangpur', district:'পঞ্চগড়', cat:'border', months:'12-1', bestMonths:'12-1', note:'কাঞ্চনজঙ্ঘা ভিউ পয়েন্ট', top:true },
+  { id:173, name:'পঞ্চগড় চা-বাগান', nameEn:'Panchagarh Tea Garden', div:'rangpur', district:'পঞ্চগড়', cat:'tea', months:'10-2', bestMonths:'10-2', note:'উত্তরবঙ্গের চা-বাগান' },
+
+  // Nilphamari
+  { id:174, name:'নীলসাগর দিঘি', nameEn:'Nilsagar Lake', div:'rangpur', district:'নীলফামারী', cat:'lake', months:'9,11-2', bestMonths:'11-2', note:'প্রাচীন জলাধার' },
+  { id:175, name:'সৈয়দপুর রেলওয়ে শহর', nameEn:'Saidpur Railway Town', div:'rangpur', district:'নীলফামারী', cat:'heritage', months:'11-2', bestMonths:'11-2', note:'ঔপনিবেশিক রেল ইতিহাস' },
+
+  // ══ BARISAL DIVISION ══
+  // Barisal
+  { id:176, name:'কীর্তনখোলা নদী', nameEn:'Kirtankhola River', div:'barisal', district:'বরিশাল', cat:'river', months:'11-2', bestMonths:'11-2', photo:'সূর্যাস্ত', note:'শহরঘেঁষা নদী' },
+  { id:177, name:'বরিশাল লঞ্চ টার্মিনাল', nameEn:'Barisal Launch Terminal', div:'barisal', district:'বরিশাল', cat:'river', months:'11-3', bestMonths:'11-3', note:'নদী জীবন পর্যবেক্ষণ', top:true },
+  { id:178, name:'ঢাকা-বরিশাল লঞ্চ রুট', nameEn:'Dhaka-Barisal Launch Route', div:'barisal', district:'বরিশাল', cat:'river', months:'3,6', bestMonths:'3', note:'রাতের ভ্রমণ, নদীজীবন', top:true },
+
+  // Bhola
+  { id:179, name:'মনপুরা দ্বীপ', nameEn:'Monpura Island', div:'barisal', district:'ভোলা', cat:'island', months:'11-2', bestMonths:'11-2', note:'প্রকৃতি + দ্বীপ জীবন', top:true },
+  { id:180, name:'চর ফ্যাশন', nameEn:'Char Fashion', div:'barisal', district:'ভোলা', cat:'island', months:'11-2', bestMonths:'11-2', note:'দ্বীপ + চর', top:true },
+  { id:181, name:'মেঘনা নদী (ভোলা)', nameEn:'Meghna River Bhola', div:'barisal', district:'ভোলা', cat:'river', months:'5-7', bestMonths:'5-7', note:'বিশাল জলরাশি' },
+
+  // Patuakhali
+  { id:182, name:'কুয়াকাটা সমুদ্র সৈকত', nameEn:'Kuakata Sea Beach', div:'barisal', district:'পটুয়াখালী', cat:'sea', months:'11-3', bestMonths:'11-3', note:'একই জায়গা থেকে সূর্যোদয় ও সূর্যাস্ত', top:true },
+  { id:183, name:'মহিপুর মাছ বাজার', nameEn:'Mahipur Fish Market', div:'barisal', district:'পটুয়াখালী', cat:'bazaar', months:'11-3', bestMonths:'11-3', note:'উপকূলীয় মাছ বাজার' },
+  { id:184, name:'লেবুখালী ব্রিজ', nameEn:'Lebukhali Bridge', div:'barisal', district:'পটুয়াখালী', cat:'river', months:'11-3', bestMonths:'11-3', note:'নতুন পর্যটন সংযোগ' },
+
+  // Barguna
+  { id:185, name:'তালতলী', nameEn:'Taltalki', div:'barisal', district:'বরগুনা', cat:'sea', months:'11-3', bestMonths:'11-3', note:'সমুদ্র ঘেঁষা অঞ্চল' },
+  { id:186, name:'পাথরঘাটা', nameEn:'Patharghata', div:'barisal', district:'বরগুনা', cat:'sea', months:'11-3', bestMonths:'11-3', note:'সুন্দর উপকূলীয় জীবন', top:true },
+
+  // Pirojpur
+  { id:187, name:'সন্ধ্যা নদী', nameEn:'Shondha River', div:'barisal', district:'পিরোজপুর', cat:'river', months:'6,9', bestMonths:'9', note:'নৌকা ও গ্রামীণ ভ্রমণ' },
+
+  // Jhalokathi
+  { id:188, name:'বিষখালী নদী', nameEn:'Bishkhali River', div:'barisal', district:'ঝালকাঠি', cat:'river', months:'9,11-2', bestMonths:'11-2', note:'নৌভ্রমণ', top:true },
+  { id:189, name:'গাবখান ব্রিজ', nameEn:'Gabkhan Bridge', div:'barisal', district:'ঝালকাঠি', cat:'river', months:'11-3', bestMonths:'11-3', note:'নদী এলাকা', top:true },
+];
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let state = {
+  view: 'explore',
+  divFilter: 'all',
+  catFilter: 'all',
+  monthFilter: 'all',
+  search: '',
+};
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+document.getElementById('totalCount').textContent = PLACES.length;
+
+function init() {
+  renderExplore();
+  renderCalendar();
+  renderDivisions();
+  renderAbout();
+  setupEvents();
+}
+
+// ═══════════════════════════════════════════════
+// FILTER LOGIC
+// ═══════════════════════════════════════════════
+function filterPlaces() {
+  return PLACES.filter(p => {
+    if (state.divFilter !== 'all' && p.div !== state.divFilter) return false;
+    if (state.catFilter !== 'all' && p.cat !== state.catFilter) return false;
+    if (state.monthFilter !== 'all') {
+      const pMonths = parseMonths(p.months);
+      if (!pMonths.includes(Number(state.monthFilter))) return false;
+    }
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      if (!p.name.includes(q) && !(p.nameEn && p.nameEn.toLowerCase().includes(q)) && !(p.district && p.district.includes(q)) && !(p.note && p.note.includes(q))) return false;
+    }
+    return true;
+  });
+}
+
+// ═══════════════════════════════════════════════
+// RENDER EXPLORE
+// ═══════════════════════════════════════════════
+const DIV_LABELS = {
+  dhaka:'ঢাকা বিভাগ', mymenshingh:'ময়মনসিংহ বিভাগ', sylhet:'সিলেট বিভাগ',
+  chittagong:'চট্টগ্রাম বিভাগ', khulna:'খুলনা বিভাগ', rajshahi:'রাজশাহী বিভাগ',
+  rangpur:'রংপুর বিভাগ', barisal:'বরিশাল বিভাগ'
+};
+
+function renderExplore() {
+  const filtered = filterPlaces();
+  const container = document.getElementById('placesContainer');
+  const bar = document.getElementById('resultsBar');
+  const empty = document.getElementById('emptyState');
+
+  bar.innerHTML = `<strong>${filtered.length}</strong> ভ্রমণ স্পট পাওয়া গেছে`;
+
+  if (filtered.length === 0) {
+    container.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  // Group by division
+  const byDiv = {};
+  filtered.forEach(p => {
+    if (!byDiv[p.div]) byDiv[p.div] = [];
+    byDiv[p.div].push(p);
+  });
+
+  const divOrder = ['dhaka','mymenshingh','sylhet','chittagong','khulna','rajshahi','rangpur','barisal'];
+  let html = '';
+
+  divOrder.forEach(div => {
+    if (!byDiv[div]) return;
+    const places = byDiv[div];
+    html += `<div class="division-header"><span class="division-name">${DIV_LABELS[div]}</span><span class="division-count">${places.length}</span></div>`;
+    html += '<div class="places-grid">';
+    places.forEach(p => {
+      const catI = CAT_INFO[p.cat] || { label: p.cat, icon: '📍' };
+      const pMonths = parseMonths(p.months);
+      const isMatch = state.monthFilter !== 'all' && pMonths.includes(Number(state.monthFilter));
+      html += `
+        <div class="place-card cat-${p.cat}${isMatch ? ' best-match' : ''}" onclick="openModal(${p.id})">
+          ${p.top ? '<div class="top-badge">⭐ TOP</div>' : ''}
+          <div class="place-name">${p.name}</div>
+          <div class="place-type"><span class="place-type-icon">${catI.icon}</span>${catI.label}</div>
+          ${p.photo ? `<div class="place-season"><span class="place-season-icon">📸</span>${p.photo}</div>` : ''}
+          <div class="place-badges">
+            ${pMonths.slice(0,3).map(m => `<span class="badge badge-month">${MONTHS[m-1].substring(0,3)}</span>`).join('')}
+            ${pMonths.length > 3 ? `<span class="badge badge-month">+${pMonths.length-3}</span>` : ''}
+          </div>
+        </div>`;
+    });
+    html += '</div>';
+  });
+
+  container.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════
+// RENDER CALENDAR
+// ═══════════════════════════════════════════════
+function renderCalendar() {
+  const container = document.getElementById('calendarContainer');
+  let html = '<div style="padding:10px 6px 6px"><div style="font-size:16px;font-weight:700;color:var(--green-forest);margin-bottom:10px">📅 মাস অনুযায়ী ভ্রমণ</div></div>';
+
+  for (let m = 1; m <= 12; m++) {
+    const places = PLACES.filter(p => parseMonths(p.months).includes(m));
+    html += `
+      <div class="month-detail">
+        <div class="month-detail-header">
+          <span class="month-icon">${MONTH_ICONS[m-1]}</span>
+          <div>
+            <div class="month-title">${MONTHS[m-1]}</div>
+            <div class="month-en">${MONTHS_EN[m-1]} · ${places.length}টি স্পট</div>
+          </div>
+        </div>
+        <div class="month-places">
+          ${places.map(p => `<span class="month-place-tag" onclick="filterByMonth(${m}, ${p.id})">${p.name}</span>`).join('')}
+        </div>
+      </div>`;
+  }
+  container.innerHTML = html;
+}
+
+function filterByMonth(m, placeId) {
+  state.monthFilter = String(m);
+  updateMonthPills();
+  switchView('explore');
+  setTimeout(() => openModal(placeId), 100);
+}
+
+// ═══════════════════════════════════════════════
+// RENDER DIVISIONS
+// ═══════════════════════════════════════════════
+const DIV_EMOJI = { dhaka:'🏙️', mymenshingh:'🌿', sylhet:'🍃', chittagong:'⛰️', khulna:'🌊', rajshahi:'🏛️', rangpur:'❄️', barisal:'🛥️' };
+const DIV_DESC = {
+  dhaka:'পুরান ঢাকা, সোনারগাঁও, হাওর',
+  mymenshingh:'হাওর, পাহাড়, রাজবাড়ি',
+  sylhet:'চা-বাগান, হাওর, ঝরনা',
+  chittagong:'সমুদ্র, পাহাড়, প্রত্নতত্ত্ব',
+  khulna:'সুন্দরবন, নদী, হেরিটেজ',
+  rajshahi:'বৌদ্ধ সভ্যতা, রাজবাড়ি, নদী',
+  rangpur:'মন্দির, সীমান্ত, নদী',
+  barisal:'নদী, দ্বীপ, সমুদ্র'
+};
+
+function renderDivisions() {
+  const container = document.getElementById('divisionContainer');
+  const divOrder = ['dhaka','mymenshingh','sylhet','chittagong','khulna','rajshahi','rangpur','barisal'];
+  let html = '<div style="padding:10px 6px 6px"><div style="font-size:16px;font-weight:700;color:var(--green-forest);margin-bottom:10px">🗺️ বিভাগ অনুযায়ী স্থান</div></div>';
+
+  divOrder.forEach(div => {
+    const places = PLACES.filter(p => p.div === div);
+    html += `
+      <div class="division-section" id="divsec-${div}">
+        <button class="division-toggle" onclick="toggleDiv('${div}')">
+          <span class="division-emoji">${DIV_EMOJI[div]}</span>
+          <div class="division-info">
+            <h3>${DIV_LABELS[div]}</h3>
+            <p>${DIV_DESC[div]} · ${places.length}টি স্পট</p>
+          </div>
+          <span class="division-chevron">▼</span>
+        </button>
+        <div class="division-places">
+          <div class="places-grid">
+            ${places.map(p => {
+              const catI = CAT_INFO[p.cat] || { label: p.cat, icon: '📍' };
+              return `
+                <div class="place-card cat-${p.cat}" onclick="openModal(${p.id})">
+                  ${p.top ? '<div class="top-badge">⭐</div>' : ''}
+                  <div class="place-name">${p.name}</div>
+                  <div class="place-type"><span>${catI.icon}</span>${catI.label}</div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function toggleDiv(div) {
+  const el = document.getElementById('divsec-' + div);
+  el.classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════════
+// RENDER ABOUT
+// ═══════════════════════════════════════════════
+function renderAbout() {
+  const catCounts = {};
+  PLACES.forEach(p => { catCounts[p.cat] = (catCounts[p.cat]||0) + 1; });
+  const topCount = PLACES.filter(p => p.top).length;
+  const divCount = [...new Set(PLACES.map(p => p.div))].length;
+
+  document.getElementById('aboutStats').innerHTML = `
+    <div class="about-stat"><div class="about-stat-num">${PLACES.length}</div><div class="about-stat-label">মোট স্পট</div></div>
+    <div class="about-stat"><div class="about-stat-num">${divCount}</div><div class="about-stat-label">বিভাগ</div></div>
+    <div class="about-stat"><div class="about-stat-num">${topCount}</div><div class="about-stat-label">Top স্পট</div></div>
+    <div class="about-stat"><div class="about-stat-num">${Object.keys(catCounts).length}</div><div class="about-stat-label">ক্যাটাগরি</div></div>`;
+}
+
+// ═══════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════
+function openModal(id) {
+  const p = PLACES.find(x => x.id === id);
+  if (!p) return;
+  const catI = CAT_INFO[p.cat] || { label: p.cat, icon: '📍' };
+  const pMonths = parseMonths(p.months);
+  const bestMonths = parseMonths(p.bestMonths);
+
+  document.getElementById('modalCat').textContent = catI.icon + ' ' + catI.label;
+  document.getElementById('modalTitle').textContent = p.name;
+  document.getElementById('modalSubtitle').textContent = (p.nameEn || '') + (p.district ? ' · ' + p.district + ' জেলা' : '');
+
+  let body = '';
+  if (p.note) {
+    body += `<div class="modal-row">
+      <div class="modal-row-icon">✨</div>
+      <div class="modal-row-content">
+        <div class="modal-row-label">বিশেষত্ব</div>
+        <div class="modal-row-value">${p.note}</div>
+      </div></div>`;
+  }
+  if (bestMonths.length > 0) {
+    body += `<div class="modal-row">
+      <div class="modal-row-icon">🗓️</div>
+      <div class="modal-row-content">
+        <div class="modal-row-label">সেরা সময়</div>
+        <div class="modal-row-value">${bestMonths.map(m => MONTHS[m-1]).join(', ')}</div>
+      </div></div>`;
+  }
+  if (pMonths.length > 0) {
+    body += `<div class="modal-row">
+      <div class="modal-row-icon">📅</div>
+      <div class="modal-row-content">
+        <div class="modal-row-label">যাওয়ার মাস</div>
+        <div class="modal-row-value">${pMonths.map(m => MONTHS[m-1]).join(', ')}</div>
+      </div></div>`;
+  }
+  if (p.photo) {
+    body += `<div class="modal-row">
+      <div class="modal-row-icon">📸</div>
+      <div class="modal-row-content">
+        <div class="modal-row-label">ফটোগ্রাফি</div>
+        <div class="modal-row-value">${p.photo}</div>
+      </div></div>`;
+  }
+  body += `<div class="modal-row">
+    <div class="modal-row-icon">🗺️</div>
+    <div class="modal-row-content">
+      <div class="modal-row-label">বিভাগ</div>
+      <div class="modal-row-value">${DIV_LABELS[p.div]}</div>
+    </div></div>`;
+  if (p.top) {
+    body += `<div class="modal-row">
+      <div class="modal-row-icon">⭐</div>
+      <div class="modal-row-content">
+        <div class="modal-row-label">রেটিং</div>
+        <div class="modal-row-value">মাস্ট ভিজিট তালিকায় আছে</div>
+      </div></div>`;
+  }
+
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ═══════════════════════════════════════════════
+// VIEW SWITCHING
+// ═══════════════════════════════════════════════
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === v);
+  });
+  // Show/hide filter section
+  document.getElementById('filterSection').style.display = v === 'explore' ? '' : 'none';
+}
+
+// ═══════════════════════════════════════════════
+// EVENTS
+// ═══════════════════════════════════════════════
+function setupEvents() {
+  // Bottom nav
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+
+  // Division tabs
+  document.querySelectorAll('[data-div]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-div]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.divFilter = btn.dataset.div;
+      renderExplore();
+    });
+  });
+
+  // Category tabs
+  document.querySelectorAll('[data-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.catFilter = btn.dataset.cat;
+      renderExplore();
+    });
+  });
+
+  // Month pills
+  document.querySelectorAll('[data-month]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.monthFilter = btn.dataset.month;
+      updateMonthPills();
+      renderExplore();
+    });
+  });
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', e => {
+    state.search = e.target.value.trim();
+    renderExplore();
+  });
+}
+
+function updateMonthPills() {
+  document.querySelectorAll('[data-month]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.month === state.monthFilter);
+  });
+}
+
+// ═══════════════════════════════════════════════
+// START
+// ═══════════════════════════════════════════════
+init();
+
+// Register service worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
